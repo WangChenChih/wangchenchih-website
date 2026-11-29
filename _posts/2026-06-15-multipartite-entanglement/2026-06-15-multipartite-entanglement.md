@@ -84,20 +84,20 @@ $$
 
 
 
-```markdown
+### Lemma
+
 For any matrix $$M$$, its *nuclear norm*, defined as the sum of singular values of $M$, satisfies 
 
 $$
 \norm{M}_* = \sup_{\norm{A}\leq 1} \Tr\lr{A^\dagger M},
 $$
 
-where $$\norm{A}$$ represents the operator norm of $$A$$.
-```
+where $$\norm{A}$$ represents the operator norm of $$A$$. 
 
-```markdown
-*Proof:*
+### Proof:
 First, we prove that there exists an operator $A = UV^\dagger$ that satisfies the above equation, where $U$ and $V$ are the SVD matrices of $M$. The proof is straightforward
-\[
+
+$$
 \Tr\lr{
 A^\dagger M
 }
@@ -107,9 +107,11 @@ VU^\dagger U\Sigma V^\dagger
 }
 =
 \Tr\lr{\Sigma} = \norm{M}_*.
-\]
-Next, we need to prove that $\norm{M}_*$  indeed provides an upper bound for $\Tr\lr{A^\dagger M}$. A direct calculation shows that
-\[
+$$
+
+Next, we need to prove that $$\norm{M}_*$$  indeed provides an upper bound for $$\Tr\lr{A^\dagger M}$$. A direct calculation shows that
+
+$$
 \Tr\lr{
 A^\dagger M
 }
@@ -120,9 +122,11 @@ A^\dagger M
 =
 \norm{M}_*
 \norm{U^\dagger A V}
-\]
+$$
+
 Since both $U$ and $V$ are unitary, the operator norm in the last term reduces to the operator norm of $A$ itself.
-\[
+
+$$
 \norm{U^\dagger A V}
 =
 \sup_{\psi\neq 0} \frac{\abs{U^\dagger A V \ket{\psi}}}{\abs{\psi}}
@@ -142,46 +146,55 @@ A^\dagger A
 }
 =
 \norm{ A}
-\]
+$$
+
 Together, we obtain the inequality
-\[
+
+$$
 \Tr\lr{A^\dagger M} = \norm{M}_* \norm{A} \leq \norm{M}_*.
-\]
-```
+$$
 
-\begin{theorem}
-    Let $\bo{u}^\mu_k$ and $\bo{v}^\nu_k$ are real vectors (indices are $\mu$ and $\nu$, respectively) bounded below by $R_1$ and $R_2$, respectively, for all $k$. The upper bound for the nuclear norm of the matrix
-    \[
-    C^{\mu\nu}\equiv \sum_{k} p_k u^\mu_k  v^\nu_k
-    \]
-    is determined by $R_1$ and $R_2$
-    \[
-    \sup_{\lrg{p_k}, \lrg{\bo{u}_k}, \lrg{\bo{v}_k}} \norm{C}_* = R_1R_2
-    \]
-\end{theorem}
-\begin{proof}
-Let $A$ be a bounded operator $\norm{A} \leq 1$,
-    \[
-    \Tr\lr{A^\dagger C} = 
-    \sum_{k} p_k \bo{u}_k^T A \bo{c}_k
-    \leq
-    \sum_{k} p_k \abs{\bo{u}_k} \abs{A \bo{v}_k}
-    \leq
-    \sum_{k} p_k \abs{\bo{u}_k} \norm{A} \abs{\bo{v}_k}
-    \leq
-    \sum_{k} p_k R_1 R_2 = R_1 R_2
-    \]
-    According to the Lemma~\ref{lemma:nuclear-norm-lemma}, we have
-    \[
-    \norm{C}_* = \sup_{\norm{A}\leq 1}\Tr\lr{A^\dagger C} \leq R_1R_2.
-    \]
-    This completes the proof.
-\end{proof}
 
-\[
+Let $\bo{u}^\mu_k$ and $\bo{v}^\nu_k$ are real vectors (indices are $\mu$ and $\nu$, respectively) bounded below by $R_1$ and $R_2$, respectively, for all $k$. The upper bound for the nuclear norm of the matrix
+
+$$
+C^{\mu\nu}\equiv \sum_{k} p_k u^\mu_k  v^\nu_k
+$$
+
+is determined by $R_1$ and $R_2$
+
+$$
+\sup_{\lrg{p_k}, \lrg{\bo{u}_k}, \lrg{\bo{v}_k}} \norm{C}_* = R_1R_2
+$$
+
+
+Let $A$ be a bounded operator $$\norm{A} \leq 1$$,
+
+$$
+\Tr\lr{A^\dagger C} = 
+\sum_{k} p_k \bo{u}_k^T A \bo{c}_k
+\leq
+\sum_{k} p_k \abs{\bo{u}_k} \abs{A \bo{v}_k}
+\leq
+\sum_{k} p_k \abs{\bo{u}_k} \norm{A} \abs{\bo{v}_k}
+\leq
+\sum_{k} p_k R_1 R_2 = R_1 R_2
+$$
+
+According to the Lemma~\ref{lemma:nuclear-norm-lemma}, we have
+
+$$
+\norm{C}_* = \sup_{\norm{A}\leq 1}\Tr\lr{A^\dagger C} \leq R_1R_2.
+$$
+
+This completes the proof.
+
+$$
 \norm{\sum_{k} p_k u^\mu_k v^\nu_k}_* = \norm{\delta^{\mu\nu}}_* = 3
-\]
-\[
+$$
+
+$$
 \norm{\sum_{k} p_k u^\mu_k v^\nu_k}_* \leq 1
-\]
+$$
+
 Contradiction
