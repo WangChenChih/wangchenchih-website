@@ -199,12 +199,16 @@ In the Majorana fermion representation, the model is equivalent to a system of f
 \section{Motivation}
 \begin{frame}{Motivation}
     \begin{itemize}
-        \item Entanglement and other genuine quantum features (quantum matters)
+        \item Other genuine quantum features (quantum matters)
+        \item Limitation of Majorana description: lacking of the 2nd type fermion \\ $c= f+f^\dagger$, $\bar{c} = i(f - f^\dagger)$
         \item Quantum information perspective: spin framework (qubit)
-        \item Loopy multipartite entanglement 
-            (\scite{https://www.nature.com/articles/s41467-026-71113-8}{L. Lyu \textit{et al.}, Nat. Commun. \textbf{17}, 5650 (2026)})
-        \item Quantum magic (classical simulability of quantum spin liquids)
-        \item Bridge gauge theory and quantum information descriptions
+        \begin{itemize}
+            \item Loopy multipartite entanglement 
+                (\scite{https://www.nature.com/articles/s41467-026-71113-8}{L. Lyu \textit{et al.}, Nat. Commun. \textbf{17}, 5650 (2026)})
+            \item Quantum magic (classical simulability of quantum spin liquids)
+        \end{itemize}
+
+        \item Bridge \textbf{gauge-theory} and \textbf{quantum-information} descriptions of \textbf{quantum spin liquids}
     \end{itemize}
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -269,28 +273,40 @@ In the Majorana fermion representation, the model is equivalent to a system of f
                 \anglelr{\prod_{\anglelr{ij}\in\mathfrak{D}}\dimer{i}{j}} \equiv \anglelr{\Sigma_\mathfrak{D}}
             \]
 
-        \item $\mathbb{Z}_2$ algebra of strings
-            \[
-            \boldsymbol{\mathfrak{D}\ominus \mathfrak{D}'}  \quad:\quad 
-            \begin{aligned}
-                &\lr{\wordfig{1}{figures/Z2add_dimer}}
-                \ominus
-                \lr{\wordfig{1}{figures/Z2add_dimer}} 
-                = 
-                \lr{\wordfig{1}{figures/Z2add_blank}} \\
-                &\lr{\wordfig{1}{figures/Z2add_dimer}}
-                \ominus
-                \lr{\wordfig{1}{figures/Z2add_dimer_2}} 
-                = 
-                \lr{\wordfig{1}{figures/Z2add_dimer_double}}
-            \end{aligned}
-            \]
-        \item String operators as a representation of the $\mathbb{Z}_2$ algebra
-            \[
-                 \boxed{
-                    \Sigma_\mathfrak{D}\Sigma_{\mathfrak{D}'} \propto \Sigma_{\mathfrak{D}\ominus\mathfrak{D}'}
-                 }
-            \]
+        \item The density matrix of a spin-1/2 system can be expanded in terms of Pauli-group elements
+        \[
+        \rho \propto \sum_{\mathsf{S}\in \mathcal{P}_N} \anglelr{\mathsf{S}} \mathsf{S}
+        \]
+
+        \item The string operators $\Sigma_\mathfrak{D}$ in the spin-$1/2$ Kitaev model are Pauli strings up to a sign.
+        \[
+        \rho 
+        \propto 
+        \sum_{\mathfrak{D}} \mathfrak{C}_\mathfrak{D} \Sigma_{\mathfrak{D}}
+        \]
+
+        % \item $\mathbb{Z}_2$ algebra of strings
+        %     \[
+        %     \boldsymbol{\mathfrak{D}\ominus \mathfrak{D}'}  \quad:\quad 
+        %     \begin{aligned}
+        %         &\lr{\wordfig{1}{figures/Z2add_dimer}}
+        %         \ominus
+        %         \lr{\wordfig{1}{figures/Z2add_dimer}} 
+        %         = 
+        %         \lr{\wordfig{1}{figures/Z2add_blank}} \\
+        %         &\lr{\wordfig{1}{figures/Z2add_dimer}}
+        %         \ominus
+        %         \lr{\wordfig{1}{figures/Z2add_dimer_2}} 
+        %         = 
+        %         \lr{\wordfig{1}{figures/Z2add_dimer_double}}
+        %     \end{aligned}
+        %     \]
+        % \item String operators as a representation of the $\mathbb{Z}_2$ algebra
+        %     \[
+        %          \boxed{
+        %             \Sigma_\mathfrak{D}\Sigma_{\mathfrak{D}'} \propto \Sigma_{\mathfrak{D}\ominus\mathfrak{D}'}
+        %          }
+        %     \]
         
     \end{itemize}
 \end{frame}
@@ -325,29 +341,18 @@ In the Majorana fermion representation, the model is equivalent to a system of f
 \section{Organization: Equivalence Relation (the 1st Layer)}
 \begin{frame}{Real Space Organization}
     \begin{itemize}
-        \item<1-> The density matrix of a spin-1/2 system can be expanded in terms of Pauli-group elements
-        \[
-        \rho \propto \sum_{\mathsf{S}\in \mathcal{P}_N} \anglelr{\mathsf{S}} \mathsf{S}
-        \]
-
-        \item<1-> The string operators $\Sigma_\mathfrak{D}$ in the spin-$1/2$ Kitaev model are Pauli strings up to a sign.
-        \[
-        \rho 
-        \propto 
-        \sum_{\mathfrak{D}} \mathfrak{C}_\mathfrak{D} \Sigma_{\mathfrak{D}}
-        \]
         
-        \item<2-> Strings belonging to the same class can be grouped.
+        \item Strings belonging to the same class can be grouped.
         \[ 
         \begin{aligned}
             \mathfrak{C}_{\mathfrak{D}_1} \Sigma_{\mathfrak{D}_1} + \mathfrak{C}_{\mathfrak{D}_2} \Sigma_{\mathfrak{D}_2} 
             &\to \mathfrak{C}_{\mathfrak{D}_1} \Sigma_{\mathfrak{D}_1} + \mathfrak{C}_{\mathfrak{D}_1} W\Sigma_{\mathfrak{D}_1} \\
-            &\onslide<3->{\to \underbrace{\alert{\lr{\mathds{1} + W}}}_{\text{projector}} \mathfrak{C}_{\mathfrak{D}_1} \Sigma_{\mathfrak{D}_1} }
+            &\to \underbrace{\alert{\lr{\mathds{1} + W}}}_{\text{projector}} \mathfrak{C}_{\mathfrak{D}_1} \Sigma_{\mathfrak{D}_1}
         \end{aligned}
         \quad
         \wordfig{1.5}{figures/small-equi-strings.pdf}
         \]
-        \item<4-> Organization due to the \textbf{exact 1-form Wilson symmetry}:
+        \item Organization due to the \textbf{exact 1-form Wilson symmetry}:
         \[
         \rho 
         \propto  \sum_{\alert{[\mathfrak{D}]}} \mathfrak{C}_\mathfrak{D} \hat{\Pi}\Sigma_{\mathfrak{D}} \quad ; \quad 
@@ -359,16 +364,24 @@ In the Majorana fermion representation, the model is equivalent to a system of f
             \prod_{p}\lr{\frac{\mathds{1} + W_p}{2}}
         }_{\text{flux-free projector}}
         \]
+
+        \item Normalize $\tr \rho = 1$ to get the final result:
+        \[
+        \boxed{
+            \rho = \frac{1}{2^{\color{red} N/2}} \hat{\Pi}
+            \sum_{\color{red} [\mathfrak{D}]} \mathfrak{C}_\mathfrak{D} \Sigma_{\mathfrak{D}}
+        }
+        \]
     \end{itemize}
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}{Real Space Organization}
-    Normalize $\tr \rho = 1$ to get the final result:
-    \[
-    \boxed{
-        \rho = \frac{1}{2^{\color{red} N/2}} \sum_{\color{red} [\mathfrak{D}]} \mathfrak{C}_\mathfrak{D} \hat{\Pi}\Sigma_{\mathfrak{D}}
-    }
-    \]
+        \[
+        \boxed{
+            \rho = \frac{1}{2^{\color{red} N/2}} \hat{\Pi}
+            \sum_{\color{red} [\mathfrak{D}]} \mathfrak{C}_\mathfrak{D} \Sigma_{\mathfrak{D}}
+        }
+        \]
     \textbf{\underline{Physical Interpretation:}}
     
     Since $\mrm{EP(\mathfrak{D})} = \mrm{EP}(\mathfrak{D}')$ iff $[\mathfrak{D}] = [\mathfrak{D}']$, the equivalent fermion density matrix $\rho^F$ looks the same as $\rho$. 
@@ -388,8 +401,8 @@ In the Majorana fermion representation, the model is equivalent to a system of f
             \frac{1}{2^{ {\color{purple}\lr{\abs{\de A}/2 - 1}}}} 
             \lr{
                 \frac{1}{2^{\color{red} N^A/2}} 
-                \sum_{{\color{red} [\mathfrak{D}]} \subset A}
-                \mathfrak{C}_\mathfrak{D} \hat{\Pi}_A
+                \hat{\Pi}_A \sum_{{\color{red} [\mathfrak{D}]} \subset A}
+                \mathfrak{C}_\mathfrak{D} 
                 \Sigma_{\mathfrak{D}}
             }
         }
@@ -464,7 +477,8 @@ In the Majorana fermion representation, the model is equivalent to a system of f
             
             \vspace{-1em}
             
-            \item<2-> Conjecture: projected string operators are \textbf{block diagonal} $\rightarrow$ Extensive degeneracy  {\tiny $\hat{\Pi}\Sigma_{\mathfrak{D}} = \frac{1}{2^{\abs{\de A}/2-1}} \bigoplus_{n=1}^{2^{\abs{\de A}/2 -1}}\mathcal{M}^{(n)}_{\mathfrak{D}}$}
+            \item<2-> Conjecture: projected string operators are \textbf{block diagonal} $\rightarrow$ Extensive degeneracy  
+            % {\tiny $\hat{\Pi}\Sigma_{\mathfrak{D}} = \frac{1}{2^{\abs{\de A}/2-1}} \bigoplus_{n=1}^{2^{\abs{\de A}/2 -1}}\mathcal{M}^{(n)}_{\mathfrak{D}}$}
         \end{itemize}
     \end{minipage}
     \onslide<2->{
@@ -498,24 +512,24 @@ In the Majorana fermion representation, the model is equivalent to a system of f
 }
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Review: W.-T. Xu \textit{et al}. PRX \textbf{15}, 011001 (2025)}
-\begin{frame}{Exact Gauss Law $\times$ Exact 1-Form Wilson Symmetry: \\ --Exact Block-Diagonal Structure}
+% \section{Review: W.-T. Xu \textit{et al}. PRX \textbf{15}, 011001 (2025)}
+% \begin{frame}{Exact Gauss Law $\times$ Exact 1-Form Wilson Symmetry: \\ --Exact Block-Diagonal Structure}
 
-Review the method discovered by a recent work [\href{https://doi.org/10.1103/PhysRevX.15.011001}{\footnotesize W.-T. Xu \textit{et al}. PRX \textbf{15}, 011001 (2025)}]
-\begin{figure}
-    \centering
-    \includegraphics[width=0.5\linewidth]{figures/contribution-1.png}
-\end{figure}
-\begin{itemize}
-    \item The Gauss law operator in a $\mathbb{Z}_2$ gauge theory: $X_v\prod_{e\in\mathcal{N}(v)}X_e \equiv X_vA_v$
-    \item Exact Gauss law $[\rho, X_e]=0\;\forall e\in \de R$: block-diagonal structure $\rho = \bigoplus_{\lrg{x}}\varrho_{\lrg{x}}$
+% Review the method discovered by a recent work [\href{https://doi.org/10.1103/PhysRevX.15.011001}{\footnotesize W.-T. Xu \textit{et al}. PRX \textbf{15}, 011001 (2025)}]
+% \begin{figure}
+%     \centering
+%     \includegraphics[width=0.5\linewidth]{figures/contribution-1.png}
+% \end{figure}
+% \begin{itemize}
+%     \item The Gauss law operator in a $\mathbb{Z}_2$ gauge theory: $X_v\prod_{e\in\mathcal{N}(v)}X_e \equiv X_vA_v$
+%     \item Exact Gauss law $[\rho, X_e]=0\;\forall e\in \de R$: block-diagonal structure $\rho = \bigoplus_{\lrg{x}}\varrho_{\lrg{x}}$
     
-    \item Exact 1-form Wilson loop symmetry $[W_{\mathcal{C}/2},\rho] = 0$ relates different blocks since $W_{\mathcal{C}/2} X_e W_{\mathcal{C}/2}^\dagger = -X_e \;\forall e\in \de R$
+%     \item Exact 1-form Wilson loop symmetry $[W_{\mathcal{C}/2},\rho] = 0$ relates different blocks since $W_{\mathcal{C}/2} X_e W_{\mathcal{C}/2}^\dagger = -X_e \;\forall e\in \de R$
 
-    \item Yielding $2^{\abs{\de R}-1}$-fold degeneracy $\rho = \frac{1}{2^{\abs{\de R} - 1}}\varrho^{\oplus 2^{\abs{\de R}-1}}$
-\end{itemize}
+%     \item Yielding $2^{\abs{\de R}-1}$-fold degeneracy $\rho = \frac{1}{2^{\abs{\de R} - 1}}\varrho^{\oplus 2^{\abs{\de R}-1}}$
+% \end{itemize}
 
-\end{frame}
+% \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}{Block-Diagonal Density Matrix in the Kitaev Model}
 
@@ -616,23 +630,61 @@ In the Kitaev model, the gauge field here is \textit{fictitious}. So we need to
 \end{itemize}
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}{Take Home Message}
-    \begin{itemize}
-        \item The organization of the density matrix has two layers
-        \begin{itemize}
-            \item The \textbf{first} layer is the equivalence class structure that stems from the 1-form Wilson symmetry.
-            \item The \textbf{second} layer is the extensive degeneracy in the entanglement spectrum caused by the 1-form Wilson symmetry together with the Gauss-law constraint.
-        \end{itemize}
+% \begin{frame}{Take Home Message}
+%     \begin{itemize}
+%         \item The organization of the density matrix has two layers
+%         \begin{itemize}
+%             \item The \textbf{first} layer is the equivalence class structure that stems from the 1-form Wilson symmetry.
+%             \item The \textbf{second} layer is the extensive degeneracy in the entanglement spectrum caused by the 1-form Wilson symmetry together with the Gauss-law constraint.
+%         \end{itemize}
 
-        \item The degeneracy in the entanglement spectrum obeys an area law. This fact is reflected by the $\xi$ operators defined along the boundary.
+%         \item The degeneracy in the entanglement spectrum obeys an area law. This fact is reflected by the $\xi$ operators defined along the boundary.
 
-        \item Odd number of lattice sites: Fermion parity provides an additional degeneracy.
-    \end{itemize}
+%         \item Odd number of lattice sites: Fermion parity provides an additional degeneracy.
+%     \end{itemize}
+% \end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Loopy Genuine Multipartite Entanglement}
+\begin{frame}{Loopy Genuine Multipartite Entanglement}
+\textbf{\underline{Separable States}}
+\begin{itemize}
+    \item Product states are not entangled: $\ket{\psi} = \ket{s_1}\ket{s_2}$: generated \textbf{locally}, no spooky action.
+    \item Separable states: $\rho = \sum_{n} p_n \rho^{(n)}_1\otimes \rho^{(n)}_2$
+    \item Classical correlation: $\anglelr{O_1 O_2} = \mrm{Tr}(\rho O_1 O_2) = \sum_{n} p_n \anglelr{O_1}_1 \anglelr{O_2}_2$
+    \item Separable states can be generated \textbf{locally}.
+    \item Separable states are not \textbf{genuinely} entangled even though its entanglement entropy is finite: $S(\rho) = -\sum_{n} p_n\ln p_n$
+\end{itemize}
+
+\textbf{\underline{Genuine Multipartite Entanglement}}
+\begin{itemize}
+    \item Biseparable states: $\rho = \sum_{n} p_n \rho_n^{(\text{sep})}$
+    \[
+    \rho = p_1 \rho_{AB}\otimes\rho_C
+    +
+    p_2 \rho_{BC}\otimes\rho_A
+    +
+    p_3 \rho_{CA}\otimes\rho_B
+    \]
+    \item A \textbf{non-biseparable} state is genuinely entangled.
+\end{itemize}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Loopy Genuine Multipartite Entanglement}
+\textbf{\underline{Example:}} entangled states that have separable reduced states
+\begin{itemize}
+    \item Three-spin cat state $\ket{\psi} = \frac{1}{\sqrt{2}} (\ket{\uparrow \uparrow \uparrow} + \ket{\downarrow \downarrow \downarrow})$ is entangled.
+    \item The reduced density matrix of the subsystem $1\cup 2$ is separable:
+    \[
+    \rho_{12} = \mrm{Tr}_3\rho = \frac{1}{2} \ket{\uparrow_1}\bra{\uparrow_1}\otimes \ket{\uparrow_2}\bra{\uparrow_2} + \frac{1}{2}\ket{\downarrow_1}\bra{\downarrow_1}\otimes \ket{\downarrow_2}\bra{\downarrow_2} 
+    \]
+    \item Genuine entanglement between 1 and 2 is suppressed by 3
+\end{itemize}
+    
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Quantum Magic}
 \begin{frame}{Quantum Magic}
-\textbf{\underline{A Brief Intro}}
+\textbf{\underline{Stabilizer States}}
     \begin{itemize}
         \item A state $\ket{\psi}$ is stabilized by $\anglelr{g_1, g_2,\cdots}$ if $g_i\ket{\psi} = \ket{\psi}$.
         \item The density matrix of a stabilizer state: $\rho \propto\prod_{i} \frac{\mathds{1} + g_i}{2}$
@@ -640,24 +692,6 @@ In the Kitaev model, the gauge field here is \textit{fictitious}. So we need to
     \end{itemize}
 
 \pause
-
-    \textbf{\underline{Stabilizer R\'enyi Entropy (SRE)}}
-    \begin{itemize}
-        \item Definition:
-            \[
-            M_\alpha(\ket{\psi})
-            :=
-            \frac{1}{1-\alpha}
-            \ln\lr{
-                \frac{1}{2^N}
-                \sum_{\mathsf{S} }
-                \bra{\psi} \mathsf{S} \ket{\psi}^\alpha
-            }
-            \]
-        \item A measure of how spread the Pauli spectrum is ($\anglelr{\mathsf{S}} = 0\vee 1$ for stabilizer states)
-    \end{itemize}
-
-    \pause
 
 \textbf{\underline{Eample: Toric Code}}
     \begin{itemize}
@@ -667,9 +701,15 @@ In the Kitaev model, the gauge field here is \textit{fictitious}. So we need to
         \rho \propto \lr{\frac{1+W_v}{2}}\lr{\frac{1+W_h}{2}}\prod_{s}\lr{\frac{1+S_s}{2}}\prod_{p}\lr{\frac{1+P_p}{2}}
         \]
     \end{itemize}
+
+
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}{Quantum Magic}
+
+
+
+\textbf{\underline{Kitaev Model:}}
 
 \begin{itemize}
     \item The plaquette operators and global loops form a stabilizer group
@@ -700,65 +740,72 @@ In the Kitaev model, the gauge field here is \textit{fictitious}. So we need to
     \item The \textbf{matter part} controls the \textbf{non-stabilizerness} of the state.
 \end{itemize}
 
-\pause
 
-\textbf{\underline{SRE of the Kitaev ground state:}}
-\[
-M_{n}\lr{\ket{\psi}} := 
-\frac{1}{1 - n} 
-\ln\lr{
-    \sum_{\mathsf{S}\in\mathcal{P}_N}
-    \frac{1}{2^N}
-    \mrm{Tr}\lr{\rho\mathsf{S}}^{2n}
-}
-=
-\frac{1}{1 - n}
-\ln\lr{
-    \frac{1}{2^{\color{red} N/2}}
-    \sum_{\color{red}[\mathfrak{D}]} \eta_\mathfrak{D}^n \mathfrak{C}_\mathfrak{D}^{2n}
-}
-\]
-\begin{itemize}
-    \item The result depends only on the equivalence classes (endpoints), and the number of effective degrees of freedom is \alert{$N/2$}. \scite{https://arxiv.org/abs/2608.25929}{E. Lamma et al., arXiv:2608.25929}
-    \item The picture is no longer valid for non-simply connected subsystems.
-\end{itemize}
 \end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% \begin{frame}{Quantum Magic}
+
+% \textbf{\underline{SRE of the Kitaev ground state:}}
+% \[
+% M_{n}\lr{\ket{\psi}} := 
+% \frac{1}{1 - n} 
+% \ln\lr{
+%     \sum_{\mathsf{S}\in\mathcal{P}_N}
+%     \frac{1}{2^N}
+%     \mrm{Tr}\lr{\rho\mathsf{S}}^{2n}
+% }
+% =
+% \frac{1}{1 - n}
+% \ln\lr{
+%     \frac{1}{2^{\color{red} N/2}}
+%     \sum_{\color{red}[\mathfrak{D}]} \eta_\mathfrak{D}^n \mathfrak{C}_\mathfrak{D}^{2n}
+% }
+% \]
+
+% \vspace{-1em}
+
+% \begin{itemize}
+%     \item The result depends only on the equivalence classes (endpoints), and the number of effective degrees of freedom is \alert{$N/2$}. \scite{https://arxiv.org/abs/2608.25929}{E. Lamma et al., arXiv:2608.25929}
+%     \item The picture is no longer valid for non-simply connected subsystems.
+% \end{itemize}
+
+%     % \begin{figure}
+%     %     \centering
+%     %     \includegraphics[height=0.3\textheight]{figures/w_4_h_4.pdf}
+%     %     \includegraphics[height=0.3\textheight]{figures/w_4_h_4_magic-phase-diagram.png}
+%     %     \includegraphics[height=0.3\textheight]{figures/w_4_h_4_vs-mag.pdf}
+%     % \end{figure}
+    
+% % \pause
+% \textbf{\underline{Mixed-State SRE:}}
+
+% \vspace{-1em}
+
+%     \[
+%     \qquad
+%     \tilde{M}_2\lr{\rho} = 
+%     -\ln\lr{
+%             \frac{1}{2^N}
+%             \sum_{\mathsf{S}\in\tilde{\mathcal{P}}_N}
+%             \mrm{Tr}\lr{\rho\mathsf{S}}^{4}
+%         }
+%     - R_2\lr{\rho}
+%     \]
+
+%     \vspace{-1em}
+    
+%     \begin{figure}
+%         \centering
+%         \includegraphics[height=0.3\textheight]{figures/subsys_SRE_size_compare.pdf}
+%         \includegraphics[height=0.3\textheight]{figures/subsys_SRE_size_compare_2nd_deri.pdf}
+%         \includegraphics[height=0.3\textheight]{figures/w_4_h_4_magic-phase-diagram_thermolimit.png}
+%     \end{figure}
+% \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{frame}{Quantum Magic}
     \begin{figure}
         \centering
-        \includegraphics[height=0.3\textheight]{figures/w_4_h_4.pdf}
-        \includegraphics[height=0.3\textheight]{figures/w_4_h_4_magic-phase-diagram.png}
-        \includegraphics[height=0.3\textheight]{figures/w_4_h_4_vs-mag.pdf}
-    \end{figure}
-    
-\pause
-
-    \[
-    \text{\textbf{\underline{Mixed-State SRE:}}}
-    \qquad
-    \tilde{M}_2\lr{\rho} = 
-    -\ln\lr{
-            \frac{1}{2^N}
-            \sum_{\mathsf{S}\in\tilde{\mathcal{P}}_N}
-            \mrm{Tr}\lr{\rho\mathsf{S}}^{4}
-        }
-    - R_2\lr{\rho}
-    \]
-    
-    \begin{figure}
-        \centering
-        \includegraphics[height=0.3\textheight]{figures/subsys_SRE_size_compare.pdf}
-        \includegraphics[height=0.3\textheight]{figures/subsys_SRE_size_compare_2nd_deri.pdf}
-        \includegraphics[height=0.3\textheight]{figures/w_4_h_4_magic-phase-diagram_thermolimit.png}
-    \end{figure}
-\end{frame}
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Quantum Magic -- 1D Model and CFT}
-\begin{frame}{Quantum Magic -- 1D Model and CFT}
-    \begin{figure}
-        \centering
-        \begin{minipage}{0.5\textwidth}
+        \begin{minipage}{0.45\textwidth}
         \centering
             {\footnotesize
             \begin{align*}
@@ -767,10 +814,10 @@ M_{n}\lr{\ket{\psi}} :=
             \end{align*}
             }
             % \includegraphics[width=\textwidth]{figures/chain.pdf}
-            \includegraphics[width=0.8\textwidth]{figures/chain_with_z.pdf}
         \end{minipage}
-        \begin{minipage}{0.49\textwidth}
-            \includegraphics[width=\textwidth]{figures/fig2_Feng-Zhang-Xiang.pdf}
+        \begin{minipage}{0.45\textwidth}
+            \includegraphics[width=\textwidth]{figures/chain_with_z.pdf}
+            % \includegraphics[width=\textwidth]{figures/fig2_Feng-Zhang-Xiang.pdf}
         \end{minipage}
     \end{figure}
     Density matrices of the ground state of a 1-dimensional system are partially stabilized by $\xi$-operators:
@@ -807,13 +854,34 @@ M_{n}\lr{\ket{\psi}} :=
 
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}{Quantum Magic -- 1D Model and CFT}
+\begin{frame}{Quantum Magic}
+    \textbf{\underline{Stabilizer R\'enyi Entropy (SRE)}}
+    \begin{itemize}
+        \item Definition:
+
+            \vspace{-3em}
+        
+            \[
+            M_\alpha(\ket{\psi})
+            :=
+            \frac{1}{1-\alpha}
+            \ln\lr{
+                \frac{1}{2^N}
+                \sum_{\mathsf{S} }
+                \bra{\psi} \mathsf{S} \ket{\psi}^\alpha
+            }
+            \]
+        \item A measure of how spread the Pauli spectrum is ($\anglelr{\mathsf{S}} = 0\vee 1$ for stabilizer states)
+    \end{itemize}
     
     \begin{figure}
         \centering
         \includegraphics[height=0.35\textheight]{figures/local_SRE_vs_gamma.pdf}
         \includegraphics[height=0.35\textheight]{figures/mutual_SRE.pdf}
     \end{figure}
+
+\vspace{-1em}
+    
 \textbf{\underline{Mutual SRE:}} $W_\alpha(A:B) = M_\alpha(\rho_A) + M_\alpha(\rho_B) - M_{\alpha}(\rho_{AB})$.
     \begin{figure}
         \centering
@@ -830,20 +898,20 @@ M_{n}\lr{\ket{\psi}} :=
     \scite{https://doi.org/10.1103/ylsz-dm3y}{M. Hoshino, M. Oshikawa, and Y. Ashida, Phys. Rev. X \textbf{16}, 011037}
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{frame}{Take home message}
-\textbf{\underline{Topological Effect:}}
-    \begin{itemize}
-        \item Subsystem fermion parity provides a constraint
-        \item $\text{'t Hooft loop} = \text{subsystem fermion parity} = \text{Vison loop}$.
-    \end{itemize}
-\textbf{\underline{Quantum Magic:}}
-    \begin{itemize}
-        \item Density matrices reflect the quantum information aspects of the Kitaev model more effectively.
-        \item $\text{Gauge}=\text{Stabilizer}$ and $\text{Matter} = \text{Magic Source}$
-        \item In the 2D Kitaev model, the Wilson loops serve as stabilizers.
-        \item In the 1D Kitaev model, it is the $\xi$-operators that serve as stabilizers.
-    \end{itemize}
-\end{frame}
+% \begin{frame}{Take home message}
+% \textbf{\underline{Topological Effect:}}
+%     \begin{itemize}
+%         \item Subsystem fermion parity provides a constraint
+%         \item $\text{'t Hooft loop} = \text{subsystem fermion parity} = \text{Vison loop}$.
+%     \end{itemize}
+% \textbf{\underline{Quantum Magic:}}
+%     \begin{itemize}
+%         \item Density matrices reflect the quantum information aspects of the Kitaev model more effectively.
+%         \item $\text{Gauge}=\text{Stabilizer}$ and $\text{Matter} = \text{Magic Source}$
+%         \item In the 2D Kitaev model, the Wilson loops serve as stabilizers.
+%         \item In the 1D Kitaev model, it is the $\xi$-operators that serve as stabilizers.
+%     \end{itemize}
+% \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % \section{Unsolved Problems and Outlook}
 % \begin{frame}{Unsolved Problems and Outlook}
