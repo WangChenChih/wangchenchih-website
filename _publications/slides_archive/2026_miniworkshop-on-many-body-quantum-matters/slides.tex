@@ -210,6 +210,13 @@ In the Majorana fermion representation, the model is equivalent to a system of f
 
         \item Bridge \textbf{gauge-theory} and \textbf{quantum-information} descriptions of \textbf{quantum spin liquids}
     \end{itemize}
+
+\vspace{-1.5em}
+    
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.7\linewidth]{figures/relations_tree-graphs.pdf}
+    \end{figure}
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % \section{Motivation}
@@ -630,19 +637,19 @@ In the Kitaev model, the gauge field here is \textit{fictitious}. So we need to
 \end{itemize}
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \begin{frame}{Take Home Message}
-%     \begin{itemize}
-%         \item The organization of the density matrix has two layers
-%         \begin{itemize}
-%             \item The \textbf{first} layer is the equivalence class structure that stems from the 1-form Wilson symmetry.
-%             \item The \textbf{second} layer is the extensive degeneracy in the entanglement spectrum caused by the 1-form Wilson symmetry together with the Gauss-law constraint.
-%         \end{itemize}
+\begin{frame}{Take Home Message}
+    \begin{itemize}
+        \item The organization of the density matrix has two layers
+        \begin{itemize}
+            \item The \textbf{first} layer is the equivalence class structure that stems from the 1-form Wilson symmetry.
+            \item The \textbf{second} layer is the extensive degeneracy in the entanglement spectrum caused by the 1-form Wilson symmetry together with the Gauss-law constraint.
+        \end{itemize}
 
-%         \item The degeneracy in the entanglement spectrum obeys an area law. This fact is reflected by the $\xi$ operators defined along the boundary.
+        \item The degeneracy in the entanglement spectrum obeys an area law. This fact is reflected by the $\xi$ operators defined along the boundary.
 
-%         \item Odd number of lattice sites: Fermion parity provides an additional degeneracy.
-%     \end{itemize}
-% \end{frame}
+        \item Odd number of lattice sites: Fermion parity provides an additional degeneracy.
+    \end{itemize}
+\end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Loopy Genuine Multipartite Entanglement}
 \begin{frame}{Loopy Genuine Multipartite Entanglement}
@@ -677,9 +684,163 @@ In the Kitaev model, the gauge field here is \textit{fictitious}. So we need to
     \[
     \rho_{12} = \mrm{Tr}_3\rho = \frac{1}{2} \ket{\uparrow_1}\bra{\uparrow_1}\otimes \ket{\uparrow_2}\bra{\uparrow_2} + \frac{1}{2}\ket{\downarrow_1}\bra{\downarrow_1}\otimes \ket{\downarrow_2}\bra{\downarrow_2} 
     \]
-    \item Genuine entanglement between 1 and 2 is suppressed by 3
+    \item Genuine entanglement between 1 and 2 is suppressed by 3 $\Rightarrow$ \textbf{Entanglement frustration} (\scite{https://www.nature.com/articles/s41467-026-71113-8}{L. Lyu \textit{et al.}, Nat. Commun. \textbf{17}, 5650 (2026)})
 \end{itemize}
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.5\linewidth]{figures/entanglement-frustration.png}
+    \caption{Taken from {\scriptsize L. Lyu \textit{et al.}, Nat. Commun. \textbf{17}, 5650 (2026)}}
+\end{figure}
     
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Loopy Genuine Multipartite Entanglement}
+
+\begin{figure}
+    \centering
+    \includegraphics[height=0.3\textheight]{figures/yao-kivelson-lattice.pdf}
+    \hspace{3em}
+    \includegraphics[height=0.3\textheight]{figures/Yao-Kivelson-triangles.pdf}
+\end{figure}
+\textbf{\underline{Yao-Kivelson Model}}
+\begin{itemize}
+    \item Similar to the Kitaev model, but on a more complicated lattice.
+    \item Triangular Wilson loop breaks time-reversal: $\prod_{\anglelr{ij}\in\triangle}\hat{u}_{ij} \to \alert{i} \Sigma_{\triangle}$
+    \item Can host a chiral spin liquid ground state
+    \item Ground state density matrix:
+    \[
+    \rho_A \propto \hat{\Pi}_A^{\triangle} \hat{\Pi}_A^{(\text{dod})} \sum_{[\mathfrak{D}]\subset A} \mathfrak{C}_\mathfrak{D} \Sigma_\mathfrak{D}
+    \]
+\end{itemize}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Loopy Genuine Multipartite Entanglement}
+
+\begin{figure}
+    \flushright
+    \includegraphics[height=0.3\textheight]{figures/Yao-Kivelson-triangles.pdf}
+\end{figure}
+
+\vspace{-9em}
+
+\textbf{\underline{Separability of Reduced density matrices}}
+
+\vspace{1em}
+
+For non-loopy subregions (see $B$),
+\begin{itemize}
+    \item The reduced density matrix only contains the matter part
+    \[
+    \varrho_B=
+    \frac{1}{8}
+    \lr{
+    \mathds{1} + 
+    \mathfrak{C}_y \sigma^x_4\sigma^x_5 + 
+    \mathfrak{C}_z \sigma^y_5\sigma^y_6
+    }
+    \quad\quad\quad\quad\quad
+    \]
+    \item Fully separable
+        \[
+        \frac{1}{8}\lr{\mathds{1} + \mathfrak{C}_x \sigma^x_1\sigma^x_2 + \mathfrak{C}_y\sigma^y_3\sigma^y_2}
+        =
+        \sum_{s_1,s_3 = \pm}\frac{1}{4}\rho_1(s_1)\otimes \rho_2(s_1, s_3) \otimes \rho_3(s_3)
+        \]
+        \begin{figure}
+            \centering
+            \begin{minipage}{0.5\textwidth}
+                \[
+                \left\{
+                \begin{aligned}
+                    & \rho_1(s_1) = \frac{1}{2}\lr{\mathds{1}_1 + s_1  \sigma_1^x} \\
+                    & \rho_3(s_3) = \frac{1}{2}\lr{\mathds{1}_3 + s_3 \sigma_3^y} \\
+                    & \rho_2(s_1,s_3) = \frac{1}{2}\lr{\mathds{1}_2 + s_1 \mathfrak{C}_x \sigma_2^x + s_3 \mathfrak{C}_y \sigma_2^y} 
+                \end{aligned}
+                \right.
+                \]
+            \end{minipage}
+            \begin{minipage}{0.4\textwidth}
+                \centering
+                \underline{Separability Criterion}
+                \[
+                \mathfrak{C}_x^2 + \mathfrak{C}_y^2 \leq 1.
+                \]
+                (Analytical results show that $\mathfrak{C} \sim 0.5$)
+            \end{minipage}
+        \end{figure}
+                
+\end{itemize}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Loopy Genuine Multipartite Entanglement}
+\begin{figure}
+    \flushright
+    \includegraphics[height=0.3\textheight]{figures/Yao-Kivelson-triangles.pdf}
+\end{figure}
+
+\vspace{-9em}
+
+\textbf{\underline{Separability of Reduced density matrices}}
+
+\vspace{1em}
+
+For loopy subregions (see $A$)
+\begin{itemize}
+    \item $\varrho$ contains both the matter and gauge parts
+        {\tiny
+        \[
+        \varrho_A
+        =
+        2
+        \underbrace{
+        \lr{\frac{\mathds{1} + iW_\triangle}{2}}
+        }_{\text{gauge part}}
+        \underbrace{
+        \frac{1}{8}
+        \lr{
+        \mathds{1} + 
+        \mathfrak{C}_x \sigma^x_1\sigma^x_2 + 
+        \mathfrak{C}_y \sigma^y_2\sigma^y_3 +
+        \mathfrak{C}_z \sigma^z_3\sigma^z_1
+        }
+        }_{\text{matter part}}
+        \quad \quad\quad\quad\quad\quad\quad\quad\quad\quad\quad
+        \]
+        }
+
+        \item The gauge part itself is fully separable: 
+        $
+        iW_\triangle 
+        =
+        \sigma^z_1\sigma^y_2\sigma^x_3
+        $
+        {\tiny
+        \[
+        \frac{1+\sigma^z_1\sigma^y_2\sigma^x_3}{8}
+        =
+        \sum_{s_1,s_2,s_3=\pm}
+        \frac{1}{8}
+        \lr{\frac{1+s_1\sigma_1^x}{2}}
+        \otimes
+        \lr{\frac{1+s_2\sigma_2^x}{2}}
+        \otimes
+        \lr{\frac{1+s_3\sigma_3^x}{2}}
+        \]
+        }
+        \item The matter part itself is not fully separable but \textbf{may be biseparable}: $\varrho_A^{T_1}$, $\varrho_A^{T_2}$, and $\varrho_A^{T_3}$ are still positive semidefinite.
+
+        \item The partial transpose of the whole $\varrho_A$ is \textbf{not positive} 
+        \[
+        \mrm{spec}(\varrho_A^{T_1}) = 
+        \lrg{
+        \frac{1 \pm \mathfrak{C}_y}{4}, 
+        \pm\frac{\sqrt{\mathfrak{C}_x^2 + \mathfrak{C}_z^2}}{4}
+        }
+        \]
+\end{itemize}
+
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Quantum Magic}
@@ -898,20 +1059,20 @@ In the Kitaev model, the gauge field here is \textit{fictitious}. So we need to
     \scite{https://doi.org/10.1103/ylsz-dm3y}{M. Hoshino, M. Oshikawa, and Y. Ashida, Phys. Rev. X \textbf{16}, 011037}
 \end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% \begin{frame}{Take home message}
-% \textbf{\underline{Topological Effect:}}
-%     \begin{itemize}
-%         \item Subsystem fermion parity provides a constraint
-%         \item $\text{'t Hooft loop} = \text{subsystem fermion parity} = \text{Vison loop}$.
-%     \end{itemize}
-% \textbf{\underline{Quantum Magic:}}
-%     \begin{itemize}
-%         \item Density matrices reflect the quantum information aspects of the Kitaev model more effectively.
-%         \item $\text{Gauge}=\text{Stabilizer}$ and $\text{Matter} = \text{Magic Source}$
-%         \item In the 2D Kitaev model, the Wilson loops serve as stabilizers.
-%         \item In the 1D Kitaev model, it is the $\xi$-operators that serve as stabilizers.
-%     \end{itemize}
-% \end{frame}
+\begin{frame}{Take home message}
+\textbf{\underline{Loopy multipartite entanglement:}}
+    \begin{itemize}
+        \item Multipartite entanglement manifests a loopy pattern
+        \item Genuine entanglement hierarchy: \textbf{Gauge loops} $\to$ \textbf{Matter part} $\to$ \textbf{The combination}
+    \end{itemize}
+\textbf{\underline{Quantum Magic:}}
+\begin{itemize}
+    \item Density matrices reflect the quantum information aspects of the Kitaev model more effectively.
+    \item $\text{Gauge}=\text{Stabilizer}$ and $\text{Matter} = \text{Magic Source}$
+    \item In the 2D Kitaev model, the Wilson loops serve as stabilizers.
+    \item In the 1D Kitaev model, it is the $\xi$-operators that serve as stabilizers.
+\end{itemize}
+\end{frame}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % \section{Unsolved Problems and Outlook}
 % \begin{frame}{Unsolved Problems and Outlook}
