@@ -659,7 +659,7 @@ In the Kitaev model, the gauge field here is \textit{fictitious}. So we need to
     \item Separable states: $\rho = \sum_{n} p_n \rho^{(n)}_1\otimes \rho^{(n)}_2$
     \item Classical correlation: $\anglelr{O_1 O_2} = \mrm{Tr}(\rho O_1 O_2) = \sum_{n} p_n \anglelr{O_1}_1 \anglelr{O_2}_2$
     \item Separable states can be generated \textbf{locally}.
-    \item Separable states are not \textbf{genuinely} entangled even though its entanglement entropy is finite: $S(\rho) = -\sum_{n} p_n\ln p_n$
+    \item Separable states are not \textbf{genuinely} entangled even though its entanglement entropy is finite.
 \end{itemize}
 
 \textbf{\underline{Genuine Multipartite Entanglement}}
@@ -822,16 +822,37 @@ For loopy subregions (see $A$)
         =
         \sum_{s_1,s_2,s_3=\pm}
         \frac{1}{8}
-        \lr{\frac{1+s_1\sigma_1^x}{2}}
+        \lr{\frac{1+s_1\sigma_1^z}{2}}
         \otimes
-        \lr{\frac{1+s_2\sigma_2^x}{2}}
+        \lr{\frac{1+s_2\sigma_2^y}{2}}
         \otimes
         \lr{\frac{1+s_3\sigma_3^x}{2}}
         \]
         }
-        \item The matter part itself is not fully separable but \textbf{may be biseparable}: $\varrho_A^{T_1}$, $\varrho_A^{T_2}$, and $\varrho_A^{T_3}$ are still positive semidefinite.
+        \item The matter part itself is not fully separable 
+
+        \vspace{-2em}
+        
+        {\tiny
+        \[
+        \varrho_A^{(\mrm{m})}
+        =
+        \sum_{s_1, s_2, s_3} 
+        \frac{1}{2^3}
+        \rho_1(s_3, s_1) \otimes \rho_2(s_1, s_2) \otimes \rho_3(s_2, s_3)
+        \quad,\quad
+        \begin{aligned}
+            & \text{\underline{Separability Criterion}} \\
+            & \mathfrak{C'}_x^2 + \mathfrak{C'}_y^2 \leq 1\\
+            & \mathfrak{C'}_y^2 + \mathfrak{C'}_z^2 \leq 1\\
+            & \mathfrak{C'}_z^2 + \mathfrak{C'}_x^2 \leq 1.
+        \end{aligned}
+        \]
+        }
+        but \textbf{may be biseparable}: ${\varrho^{(m)}_A}^{T_1}$, ${\varrho^{(m)}_A}^{T_2}$, and ${\varrho^{(m)}_A}^{T_3}$ are still positive semidefinite.
 
         \item The partial transpose of the whole $\varrho_A$ is \textbf{not positive} 
+        {\tiny
         \[
         \mrm{spec}(\varrho_A^{T_1}) = 
         \lrg{
@@ -839,6 +860,7 @@ For loopy subregions (see $A$)
         \pm\frac{\sqrt{\mathfrak{C}_x^2 + \mathfrak{C}_z^2}}{4}
         }
         \]
+        }
 \end{itemize}
 
 \end{frame}
