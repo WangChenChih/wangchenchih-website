@@ -1,0 +1,333 @@
+\documentclass[professionalfont]{beamer}
+%\usecolortheme{default}
+\usetheme{Madrid}
+\usepackage{subcaption}
+\usepackage{caption}
+\usepackage{dsfont}
+\usepackage{amsfonts,amssymb}
+
+\title{\textbf{Periodic Boundary Condition of Partons in the Kitaev Model}}
+
+\author{Chen-Chih Wang}
+\institute{NTHU}
+\date{January 15, 2025}
+
+\newcommand{\pdiff}[2]{\frac{\partial #1}{\partial #2}}
+\newcommand{\pdif}[1]{\partial_#1}
+\newcommand{\lr}[1]{\left(#1\right)}
+\newcommand{\lrm}[1]{\left[#1\right]}
+\newcommand{\lrg}[1]{\left\{#1\right\}}
+\newcommand{\lran}[1]{\left\langle #1 \right\rangle}
+\newcommand{\lra}[1]{\left|#1\right|}
+\newcommand{\ket}[1]{| #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 |}
+\newcommand{\braket}[2]{\langle #1 | #2\rangle}
+\newcommand{\Ket}[1]{\left| #1 \right\rangle}
+\newcommand{\Bra}[1]{\left\langle #1 \right|}
+\newcommand{\BraKet}[2]{\left\langle #1 \right|\left. #2\right\rangle}
+\newcommand{\anglelr}[1]{\left\langle #1 \right\rangle}
+\newcommand{\mrm}[1]{\mathrm{#1}}
+\newcommand{\bo}[1]{\mathbf{#1}}
+\newcommand{\gk}{\gamma_{\mathbf{k}}}
+\newcommand{\uk}{u_{\mathbf{k}}}
+\newcommand{\vk}{v_{\mathbf{k}}}
+\newcommand{\vkp}{v_{\mathbf{k}'}}
+\newcommand{\dif}[1]{\frac{\mrm{d}}{\mrm{d}#1}}
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\newcommand{\wordfig}[2]{\begin{minipage}[h]{#1 cm}
+	\vspace{0pt}
+	\includegraphics[width=\textwidth]{#2}
+   \end{minipage}}
+\newcommand{\hex}{\wordfig{0.3}{hexagon.pdf}}
+
+%\setbeamercolor{frametitle}{fg=black,bg=blue}
+%\setbeamertemplate{frametitle}[default][left]
+%\setbeamerfont{frametitle}{size=\huge}
+%\setbeamerfont{block title}{size=\Large}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+\begin{frame}
+    \titlepage
+\begin{figure}
+  \centering
+  \vspace{-0.35\textheight}
+  \begin{figure}
+    \centering
+    \includegraphics[width=0.2\textwidth]{NTHU}
+    \hspace{0.4\textwidth}
+    \includegraphics[width=0.2\textwidth]{IoPlogo}
+  \end{figure}
+\end{figure}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Acknowledgement}
+\begin{figure}
+  \centering
+  \begin{minipage}{0.4\textwidth}
+    \centering
+    \includegraphics[width=0.5\textwidth]{Yiping}
+    
+    Yi-Ping Huang
+    
+    {\color{blue}
+    NTHU
+    
+    Academia Sinica
+    }
+  \end{minipage}
+  %\hspace{0.\textwidth}
+  \begin{minipage}{0.4\textwidth}
+    \centering
+    \includegraphics[width=0.5\textwidth]{Sungkit}
+    
+    Sungkit Yip
+    
+    {\color{blue}
+    Academia Sinica
+    }
+  \end{minipage}
+\end{figure}
+\end{frame}
+%%%%%%%%%%%%%%%%%%  content  %%%%%%%%%%%%%%%%%%%
+\begin{frame}{Outline}
+   \tableofcontents
+\end{frame}
+\footnotesize
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Introduction and Motivation}
+\begin{itemize}
+   \item Topological order and entanglement pattern 
+       \begin{figure}
+         \centering
+         \includegraphics[width=0.3\textwidth]{noodle}
+         
+         {\tiny ISRN Cond. Mat. Phys. 2013, 198710, X. G. Wen (2012)}
+       \end{figure}
+   \item Different perspectives to understand the spin configurations of the Kitaev spin liquid.
+   \item Abrikosov fermions (\textbf{partons}) and Gutzwiller projection
+   \[
+   S_{i}^{\mu} = \frac{1}{2}f^\dagger_{i\alpha}\sigma^\mu_{\alpha\beta}f_{i\beta}
+   \]
+   \[
+   \mathcal{P}_G = \prod_{i}(n_{i\uparrow} + n_{i\downarrow})(2 - n_{i\uparrow} -n_{i\downarrow})
+   \]
+ \end{itemize}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Background Knowledge}
+\begin{itemize}
+    \item Majorana fermion representation of spin-1/2 operators: $S^\mu_i = ib^\mu_ic_i$
+    \item Refermionize into Abrikosov fermions  such that $S_{i}^{\mu} = f^\dagger_{i\alpha}\sigma^\mu_{\alpha\beta}f_{i\beta}$
+    {\footnotesize
+    \[b^x_i = i\lr{f_{i\downarrow}^\dagger - f_{i\downarrow}} \;,\; b^y_i = -\lr{f_{i\downarrow}^\dagger + f_{i\downarrow}} \;,\; b^z_i = i\lr{f_{i\uparrow}^\dagger - f_{i\uparrow}} \;,\; c_i = -\lr{f_{i\uparrow}^\dagger + f_{i\uparrow}}\]
+    }
+    
+    {\tiny F. J. Burnell \emph{et al.} PRB 83, 125125 (2011)}
+    \item Model Hamiltonian 
+    \[H = -\sum_{\anglelr{ij}}J_{\alpha_{ij}}S_i^{\alpha_{ij}}S_j^{\alpha_{ij}} = i\sum_{\anglelr{ij}}J_{\alpha_{ij}}\hat{u}_{ij}c_ic_j \quad;\quad  \hat{u}_{ij}\equiv ib_i^{\alpha_{ij}}b_j^{\alpha_{ij}}\]
+    
+    {\tiny A. Kitaev, \emph{Ann. Phys.} \textbf{321}, 2 (2006)}
+    \item Flux-free condition for the ground state
+    \begin{figure}
+      \centering
+      \begin{minipage}{0.3\textwidth}
+        \[\prod_{\anglelr{ij}\in\hex}u_{ij} = 1\]
+        
+        {\tiny E. H. Lieb, PRL 73, 2158 (1994)}
+      \end{minipage}
+      \begin{minipage}{0.4\textwidth}
+        \begin{figure}
+          \centering
+          \includegraphics[width=\textwidth]{honeycomb}
+        \end{figure}
+      \end{minipage}
+    \end{figure}
+\end{itemize}
+\end{frame}
+% important: u commute, good quantum number
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Background Knowledge}
+\begin{itemize}
+    \item For case $J_z\gg J_x,J_y$, the spectrum is \textbf{gapped}, and the perturbation theory leads to the effective toric code model 
+        \begin{figure}
+          \centering
+          \begin{minipage}{0.5\textwidth}
+            \[
+            H = J_z\sum_{\anglelr{ij}\in z}S_i^zS_j^z -\frac{J_x^2J_y^2}{16\abs{J_z}^{3}}\sum_{p}\hat{Q}_p +\cdots
+            \]
+            \[
+            \hat{Q}_{p} \equiv \Sigma^{(1)y}_{l(p)}\Sigma^{(2)y}_{r(p)}\Sigma^{(1)z}_{u(p)}\Sigma^{(2)z}_{d(p)}
+            \]
+          \end{minipage}
+          \begin{minipage}{0.4\textwidth}
+              \centering
+              \includegraphics[width=\textwidth]{toric_equivalent}
+              
+              {\tiny A. Kitaev, \emph{Ann. Phys.} \textbf{321}, 2 (2006)}
+              
+              {\tiny A. Kitaev, \emph{Ann. Phys.} \textbf{303}, 2 (2003)}
+          \end{minipage}
+        \end{figure}
+        \item Extended Pauli algebra
+    {\footnotesize
+    \[
+    \begin{aligned}
+& \Sigma^{(1)x} \equiv \sigma_A^x\otimes \sigma_B^x \\
+& \Sigma^{(2)x} \equiv -\sigma_A^y\otimes \sigma_B^y
+\end{aligned} \;\;,\;\; \begin{aligned}
+& \Sigma^{(1)y} \equiv \sigma_A^x\otimes \sigma_B^y \\
+& \Sigma^{(2)y} \equiv \sigma_A^y\otimes \sigma_B^x
+\end{aligned} \;\;,\;\; \begin{aligned}
+& \Sigma^{(1)z} \equiv \mathds{1}_A\otimes \sigma_B^z \\
+& \Sigma^{(2)z} \equiv \sigma_A^z\otimes \mathds{1}_B
+\end{aligned} \;\;,\;\; \begin{aligned}
+& \mathds{1}^{(1)} \equiv \mathds{1}_A\otimes \mathds{1}_B \\
+& \mathds{1}^{(2)} \equiv \sigma_A^z\otimes \sigma_B^z
+\end{aligned}
+    \]
+    \[
+    \begin{aligned}
+  & \Sigma^{(\alpha)i}\Sigma^{(\beta)j} = i\varepsilon_{ijk}\Sigma^{(\alpha\oplus\beta)k} \\
+  & \Sigma^{(\alpha)i}\Sigma^{(\beta)i} = \mathds{1}^{(\alpha\oplus\beta)} \\
+  & \mathds{1}^{(\alpha)}\Sigma^{(\beta)i} = \Sigma^{(\beta)i}\mathds{1}^{(\alpha)} = \Sigma^{(\alpha\oplus\beta)i}
+  \end{aligned}
+    \]
+    }
+\end{itemize}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Summary of Main Results}
+%\section{Summary of Main Results}
+\begin{itemize}
+    \item Periodic boundary condition (PBC) and antiperiodic boundary condition (APBC) of partons are intimately associated with the emergent gauge field in the Kitaev model.
+    \item Fermion parity of Abrikosov fermions are restricted by the type of periodic boundary condition.
+    \item All together, the following three things are proved to be related in this work,
+        \begin{enumerate}
+          \item Type of periodic boundary condition
+          \item Fermion parity of Abrikosov fermions
+          \item Configuration of the emergent gauge field
+        \end{enumerate}
+    \item Topological ground state degeneracy is associated with these three factors plus the Gutzwiller projection.
+    %In the gapped phase, to get the topological ground state degeneracy, we need to include all of them as well as the Gutawiller projection.
+    
+    % hence the relation between the topological order and entanglement pattern are again confirmed.
+\end{itemize}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Parton Mean-Field Theory}
+\section{Parton Mean-Field Theory}
+Mean Filed Hamiltonian:
+\[
+H_\mrm{MF} = \underbrace{i\sum_{\anglelr{ij}}J_{\alpha_{ij}}c_ic_j- \abs{K}\sum_{\anglelr{ij}\in z}\hat{u}_{ij}}_{H_\uparrow} \underbrace{- \abs{K}\sum_{\anglelr{ij}\in x\cup y}\hat{u}_{ij}}_{H_\downarrow = \sum_{l}H^{(l)}_\downarrow}
+\]
+The down-spin sector and the up one are fully separated.
+\begin{figure}
+  \centering
+  \begin{minipage}{0.55\textwidth}
+    \[\ket{\psi_\downarrow} = \bigotimes_{l}\ket{\psi^{(l)}_\downarrow}\]
+    \[\ket{\psi} = \mathcal{P}_G\lr{\ket{\psi_\uparrow}\otimes\ket{\psi_\downarrow}}\]
+  \end{minipage}
+  \begin{minipage}{0.35\textwidth}
+    \begin{figure}
+      \centering
+      \includegraphics[width=\textwidth]{CoupledWire}
+    \end{figure}
+  \end{minipage}
+\end{figure}
+%\alert{(layered structure picture)}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Fermion Parity and Periodic Boundary Condition}
+\section{Fermion Parity and Periodic Boundary Condition}
+\textbf{Down-spin} ground state construction:
+\[
+\prod_{\anglelr{ij}\in l}\lr{\frac{\mathds{1}+\hat{u}_{ij}}{2}} = \frac{1}{2^{2N^{(l)}}}\mathcal{P}'_u\lrm{\mathds{1} - (-1)^{\hat{N}^{(l)}_\downarrow }}
+\]
+\begin{theorem}
+  There are an odd number of down-spin Abrikosov fermions in a layer if the gauge field configuration is trivial, that is, $\anglelr{u_{ij}} = 1\forall \anglelr{ij}$.
+\end{theorem}
+\[
+\prod_{\anglelr{ij}\in l}\lr{\frac{\mathds{1}+u_{ij}\hat{u}_{ij}}{2}} \Longrightarrow\prod_{\anglelr{ij}\in l}u_{ij}\hat{u}_{ij} = (-1)^{\hat{N}_{\downarrow}^{(l)}+1}\prod_{\anglelr{ij}\in l}u_{ij}
+\]
+\begin{corollary}\label{parity-gauge theorem}
+  There are an odd (even) number of flipped gauge field bonds in a layer if and only if the fermion parity of the down-spin Abrikosov fermions in that layer is even (odd).
+\end{corollary}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Topological Degenerate Ground State}
+\section{Topological Degenerate Ground State}
+
+{\large APBC is  equivalent to single bond gauge field flipping.}
+
+\vspace{0.3cm}
+
+\textbf{Up-spin} ground state $H_\uparrow = i\sum_{\anglelr{ij}}J_{\alpha_{ij}}u_{ij}c_ic_j- \abs{K}\sum_{\anglelr{ij}\in z}\hat{u}_{ij}$:
+\[
+\ket{\psi_\uparrow} = \bigotimes_\bo{x}\frac{1}{\sqrt{2}}\lr{\ket{0}_{\bo{x}A}\ket{0}_{\bo{x}B} + i\ket{\uparrow}_{\bo{x}A}\ket{\uparrow}_{\bo{x}B}}
+\]
+\textbf{Down-spin} ground state $H_\downarrow = - \abs{K}\sum_{\anglelr{ij}\in x\cup y}u_{ij}\hat{u}_{ij}$: 
+
+Four classes
+\begin{figure}
+  \centering
+  \begin{minipage}{0.6\textwidth}
+    \[
+    \left\{
+    \begin{aligned}
+    &\text{PBC}\left\{
+        \begin{aligned}
+        &\text{Even number of $\downarrow$ fermions in $A$} \\
+        &\text{Odd number of $\downarrow$ fermions in $B$}
+        \end{aligned}
+    \right. \\
+    &\text{APBC}\left\{
+        \begin{aligned}
+        &\text{Even number of $\downarrow$ fermions in $A$} \\
+        &\text{Odd number of $\downarrow$ fermions in $B$}
+        \end{aligned}
+    \right.
+    \end{aligned}
+    \right.
+    \]
+  \end{minipage}
+  \begin{minipage}{0.3\textwidth}
+    \includegraphics[width=\textwidth]{APBC}
+  \end{minipage}
+\end{figure}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Topological Degenerate Ground State}
+\[\ket{\psi} = \mathcal{P}_G\ket{\psi_\uparrow}\otimes\ket{\psi_\downarrow}\]
+\begin{figure}
+  \centering
+  \includegraphics[width=\textwidth]{game-rule}
+\end{figure}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{Conclusions and Outlooks}
+\section{Conclusions}
+\begin{itemize}
+  \item In finite size Kitaev model, the following three things is critical and related:
+      \begin{itemize}
+        \item Type of periodic boundary condition
+        \item Fermion parity of Abrikosov fermions in each layer
+        \item Emergent gauge field
+      \end{itemize}
+  \item Gutzwiller projection is the key to the formation of the topological ground state degeneracy in parton mean-field theory.
+\end{itemize}
+Outlooks and future works:
+\begin{itemize}
+  \item Similar \emph{game-rule} mechanism for the topological ground state degeneracy in gapped quantum spin liquids
+  \item Similar picture for the gapless phase
+  \item Constructing the tensor network representation of the ground state
+  
+  {\tiny H. Y. Lee \emph{et al.}, \emph{Phys. Rev. Lett.} \textbf{123}, 087203 (2019)}
+\end{itemize}
+\end{frame}
+
+\end{document} 
